@@ -13,20 +13,18 @@ fn main() {
       barcode
         .chunks(*p)
         .try_fold(vec![None; *p], |insns, c| {
-          std::iter::chain(
-            c.iter().copied(),
-            std::iter::repeat('?'),
-          )
-          .zip(insns)
-          .map(|ip| {
-            Some(match ip {
-              ('?', ic) => ic,
-              (pc, Some(ic)) if ic == pc => Some(pc),
-              (pc, None) => Some(pc),
-              _ => None?,
+          c.iter()
+            .copied()
+            .zip(insns)
+            .map(|ip| {
+              Some(match ip {
+                ('?', ic) => ic,
+                (pc, Some(ic)) if ic == pc => Some(pc),
+                (pc, None) => Some(pc),
+                _ => None?,
+              })
             })
-          })
-          .collect::<Option<Vec<_>>>()
+            .collect::<Option<Vec<_>>>()
         })
         .is_some()
     })
